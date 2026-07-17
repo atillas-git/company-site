@@ -1,0 +1,15 @@
+Company website for Delta Labs.
+
+Pick the company name from env variable. dont hardcode it.
+
+Use tailwindcss for styling.
+
+use our own styles for shadcn/ui.
+
+create a beautiful landing page with a header, a footer, and a main content area.
+
+one of the links should be a menu component for our products.
+
+create a contact page with a form and a map.
+
+we are using react-router in framework mode.
