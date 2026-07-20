@@ -36,7 +36,7 @@ export const products: Product[] = [
       "Secure and scalable secrets management for your web applications with multiple language support.",
     summary:
       "Secure and scalable secrets management for your web applications with multiple language support.",
-    url: "https://cloak.com",
+    url: "https://cloak-dev-cloud.web.app/",
   },
 ];
 

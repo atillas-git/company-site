@@ -142,6 +142,7 @@ export default function Home() {
               <Button
                 size="lg"
                 render={<a href="#products" />}
+                nativeButton={false}
                 className="h-11 bg-white px-5 text-foreground shadow-[0_10px_35px_rgba(255,255,255,.12)] hover:bg-cyan-50"
               >
                 Explore our work
@@ -151,6 +152,7 @@ export default function Home() {
                 size="lg"
                 variant="outline"
                 render={<Link to="/contact" />}
+                nativeButton={false}
                 className="h-11 border-white/15 bg-white/5 px-5 text-white backdrop-blur-md hover:bg-white/10 hover:text-white"
               >
                 Talk to the team
@@ -371,6 +373,7 @@ export default function Home() {
           <Button
             size="lg"
             render={<Link to="/contact" />}
+            nativeButton={false}
             className="relative h-11 shrink-0 bg-white px-5 text-foreground hover:bg-cyan-50"
           >
             Contact {companyName}

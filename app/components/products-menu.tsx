@@ -7,7 +7,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 
 import { Button } from "~/components/ui/button";
@@ -22,6 +22,8 @@ import {
 } from "~/components/ui/dropdown-menu";
 import { products } from "~/lib/products";
 
+const CLOSE_DELAY_MS = 120;
+
 function productIcon(category: string) {
   if (category === "AI tools") return BrainCircuit;
   if (category === "Security") return ShieldCheck;
@@ -31,11 +33,43 @@ function productIcon(category: string) {
 export function ProductsMenu({ className }: { className?: string }) {
   const [open, setOpen] = useState(false);
   const reduceMotion = useReducedMotion();
+  const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  function clearCloseTimeout() {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+  }
+
+  function openMenu() {
+    clearCloseTimeout();
+    setOpen(true);
+  }
+
+  function scheduleClose() {
+    clearCloseTimeout();
+    closeTimeoutRef.current = setTimeout(() => {
+      setOpen(false);
+      closeTimeoutRef.current = null;
+    }, CLOSE_DELAY_MS);
+  }
+
+  useEffect(() => {
+    return () => clearCloseTimeout();
+  }, []);
 
   return (
     <DropdownMenu open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger
-        render={<Button variant="ghost" className={className} />}
+        render={
+          <Button
+            variant="ghost"
+            className={className}
+            onMouseEnter={openMenu}
+            onMouseLeave={scheduleClose}
+          />
+        }
       >
         Products
         <motion.span
@@ -49,6 +83,8 @@ export function ProductsMenu({ className }: { className?: string }) {
       <DropdownMenuContent
         align="start"
         sideOffset={10}
+        onMouseEnter={openMenu}
+        onMouseLeave={scheduleClose}
         className="w-108 rounded-2xl border border-white/70 bg-white/95 p-2 shadow-[0_24px_70px_rgba(8,28,42,.18)] ring-1 ring-slate-950/5 backdrop-blur-xl"
       >
         <DropdownMenuGroup>
@@ -58,7 +94,7 @@ export function ProductsMenu({ className }: { className?: string }) {
               Products
             </span>
             <span className="text-[10px] font-normal tracking-normal text-slate-400">
-              Built for developers
+              Built for Professionals
             </span>
           </DropdownMenuLabel>
           <DropdownMenuSeparator className="mx-1 mb-1" />
@@ -84,7 +120,7 @@ export function ProductsMenu({ className }: { className?: string }) {
                   className="flex w-full items-start gap-3.5 p-3"
                 >
                   <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-sky-50 text-primary ring-1 ring-sky-100 transition-transform group-focus/product:scale-105">
-                    <Icon className="size-[18px]" />
+                    <Icon className="size-4.5" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-2">

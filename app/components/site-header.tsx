@@ -52,6 +52,7 @@ export function SiteHeader() {
           <Button
             variant="ghost"
             render={<Link to="/contact" />}
+            nativeButton={false}
             className={cn(
               isHome
                 ? "text-white/90 hover:bg-white/10 hover:text-white"
@@ -62,6 +63,7 @@ export function SiteHeader() {
           </Button>
           <Button
             render={<Link to="/contact" />}
+            nativeButton={false}
             className={cn(
               "ml-2",
               isHome && "bg-white text-foreground hover:bg-white/90"
@@ -122,7 +124,7 @@ export function SiteHeader() {
               >
                 Contact
               </Link>
-              <Button render={<Link to="/contact" />} onClick={() => setOpen(false)}>
+              <Button render={<Link to="/contact" />} nativeButton={false} onClick={() => setOpen(false)}>
                 Talk to us
               </Button>
             </div>
