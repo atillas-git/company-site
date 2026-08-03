@@ -16,17 +16,7 @@ export const products: Product[] = [
       "AI prompt registry for keeping styles consistent across your ai based workflows.",
     summary:
       "Assistants, eval harnesses, and workflow integrations built for day-to-day engineering—not demos.",
-    url: "https://aijson-generator.web.app/",
-  },
-  {
-    slug: "background.js",
-    name: "Background.js",
-    category: "Open source",
-    description:
-      "Database independent extendible background jobs and queueing system for your web applications.",
-    summary:
-      "Background jobs for your web applications.",
-    url: "https://backgroundjs.com",
+    url: "https://scenara-dev.web.app",
   },
   {
     slug: "Cloak",
@@ -36,7 +26,7 @@ export const products: Product[] = [
       "Secure and scalable secrets management for your web applications with multiple language support.",
     summary:
       "Secure and scalable secrets management for your web applications with multiple language support.",
-    url: "https://cloak-dev-cloud.web.app/",
+    url: "https://cloak-dev-cloud.web.app",
   },
 ];
 

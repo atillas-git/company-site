@@ -256,17 +256,17 @@ export default function Home() {
                 What we build
               </p>
               <h2 className="font-heading max-w-2xl text-4xl leading-tight font-semibold tracking-tight sm:text-5xl">
-                Three fronts.
+                Two fronts.
                 <span className="text-foreground/35"> One obsession.</span>
               </h2>
             </div>
             <p className="max-w-md text-base leading-relaxed text-muted-foreground md:justify-self-end">
-              Thoughtful software that clears obstacles from the developer
+              Thoughtful software that clears obstacles from the professional,
               experience—from first prompt to production deploy.
             </p>
           </motion.div>
 
-          <div className="mt-14 grid gap-4 lg:grid-cols-3">
+          <div className="mt-14 grid gap-4 lg:grid-cols-2">
             {products.map((product, index) => {
               const Icon = productIcon(product.category);
               return (
