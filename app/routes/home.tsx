@@ -3,7 +3,6 @@ import {
   ArrowUpRight,
   BrainCircuit,
   Code2,
-  GitFork,
   ShieldCheck,
   Sparkles,
   Terminal,
@@ -35,7 +34,6 @@ export function meta({}: Route.MetaArgs) {
 
 const focusAreas = [
   { label: "AI-native", icon: BrainCircuit },
-  { label: "Open by default", icon: GitFork },
   { label: "Secure at the core", icon: ShieldCheck },
 ];
 
@@ -128,7 +126,7 @@ export default function Home() {
               transition={{ delay: 0.2, duration: 0.65 }}
               className="mt-7 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg"
             >
-              {companyName} creates AI tools, open source infrastructure, and
+              {companyName} creates AI tools, and
               developer-first security that turn complex engineering into
               focused momentum.
             </motion.p>
@@ -205,7 +203,6 @@ export default function Home() {
                 </p>
                 {[
                   ["AI context", "indexed", "text-sky-300"],
-                  ["Open source", "ready", "text-violet-300"],
                   ["Security", "protected", "text-emerald-300"],
                 ].map(([label, state, color], index) => (
                   <motion.div
@@ -234,8 +231,6 @@ export default function Home() {
           <Terminal className="size-4 shrink-0 text-primary" />
           <div className="flex min-w-max items-center gap-5">
             <span>Designed for developers</span>
-            <span className="text-primary/40">◆</span>
-            <span>Built in the open</span>
             <span className="text-primary/40">◆</span>
             <span>Secure by design</span>
             <span className="text-primary/40">◆</span>
