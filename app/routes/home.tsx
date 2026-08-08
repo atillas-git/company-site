@@ -35,11 +35,13 @@ export function meta({}: Route.MetaArgs) {
 const focusAreas = [
   { label: "AI-native", icon: BrainCircuit },
   { label: "Secure at the core", icon: ShieldCheck },
+  { label: "Open Source first", icon: Code2 },
 ];
 
 function productIcon(category: string) {
   if (category === "AI tools") return BrainCircuit;
   if (category === "Security") return ShieldCheck;
+  if (category === "Open Source") return Code2;
   return Code2;
 }
 
@@ -126,7 +128,7 @@ export default function Home() {
               transition={{ delay: 0.2, duration: 0.65 }}
               className="mt-7 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg"
             >
-              {companyName} creates AI tools, and
+              {companyName} creates AI tools, open source software, and
               developer-first security that turn complex engineering into
               focused momentum.
             </motion.p>
@@ -203,6 +205,7 @@ export default function Home() {
                 </p>
                 {[
                   ["AI context", "indexed", "text-sky-300"],
+                  ["Open Source", "available", "text-cyan-300"],
                   ["Security", "protected", "text-emerald-300"],
                 ].map(([label, state, color], index) => (
                   <motion.div
@@ -251,7 +254,7 @@ export default function Home() {
                 What we build
               </p>
               <h2 className="font-heading max-w-2xl text-4xl leading-tight font-semibold tracking-tight sm:text-5xl">
-                Two fronts.
+                Three fronts.
                 <span className="text-foreground/35"> One obsession.</span>
               </h2>
             </div>
